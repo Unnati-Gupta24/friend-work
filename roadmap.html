@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Development Roadmap</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="root"></div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const CheckIcon = () => (
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        );
+
+        const ChevronRight = () => (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        );
+
+        const BackendRoadmap = () => {
+            const [completedItems, setCompletedItems] = useState({});
+
+            const toggleComplete = (key) => {
+                setCompletedItems(prev => ({
+                    ...prev,
+                    [key]: !prev[key]
+                }));
+            };
+
+            const roadmapData = [
+                {
+                    id: 0,
+                    title: "Phase 1: Foundations",
+                    level: "Beginner",
+                    color: "blue",
+                    sections: [
+                        {
+                            title: "JavaScript ES6+",
+                            items: [
+                                "Variables (let, const) and scoping rules",
+                                "Arrow Functions and function expressions",
+                                "Template Literals for string interpolation",
+                                "Destructuring Arrays and Objects",
+                                "Spread and Rest Operators",
+                                "Promises, Async/Await, and error handling",
+                                "ES6 Modules (import/export)",
+                                "Array Methods (map, filter, reduce, find, some, every)"
+                            ]
+                        },
+                        {
+                            title: "Node.js Core",
+                            items: [
+                                "Understanding Node.js runtime and V8 engine",
+                                "Installing Node.js and NPM",
+                                "Package.json configuration and scripts",
+                                "File System operations (fs module)",
+                                "Path module for file paths",
+                                "Events and EventEmitter pattern",
+                                "Streams and Buffers for data handling",
+                                "Understanding the Event Loop"
+                            ]
+                        },
+                        {
+                            title: "Express.js Framework",
+                            items: [
+                                "Setting up Express server",
+                                "Routing (GET, POST, PUT, DELETE, PATCH)",
+                                "Middleware functions and chain",
+                                "Request and Response objects",
+                                "Route parameters and query strings",
+                                "Serving static files",
+                                "Error handling middleware",
+                                "Template engines (EJS, Pug)"
+                            ]
+                        },
+                        {
+                            title: "REST API Fundamentals",
+                            items: [
+                                "Understanding HTTP methods",
+                                "HTTP Status codes (2xx, 4xx, 5xx)",
+                                "Headers, CORS, and preflight requests",
+                                "JSON request and response format",
+                                "API testing with Postman/Thunder Client",
+                                "RESTful API design principles",
+                                "API versioning strategies"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 1,
+                    title: "Phase 2: Databases",
+                    level: "Beginner-Intermediate",
+                    color: "purple",
+                    sections: [
+                        {
+                            title: "MongoDB & Mongoose",
+                            items: [
+                                "MongoDB Atlas cloud setup",
+                                "Collections and Documents structure",
+                                "CRUD operations in MongoDB",
+                                "Mongoose schema and models",
+                                "Data validation and middleware",
+                                "Relationships (embedded vs referenced)",
+                                "Aggregation pipeline basics",
+                                "Indexing for performance"
+                            ]
+                        },
+                        {
+                            title: "SQL Databases (PostgreSQL/MySQL)",
+                            items: [
+                                "Tables, columns, and data types",
+                                "Primary keys and Foreign keys",
+                                "CRUD operations with SQL",
+                                "Joins (INNER, LEFT, RIGHT, FULL)",
+                                "Using ORMs (Sequelize/Prisma/TypeORM)",
+                                "Database transactions and ACID",
+                                "Migrations and seeders",
+                                "Query optimization techniques"
+                            ]
+                        },
+                        {
+                            title: "Redis Caching",
+                            items: [
+                                "Understanding Redis and use cases",
+                                "Installing and configuring Redis",
+                                "String operations and data types",
+                                "Hash, List, Set, Sorted Set",
+                                "Implementing caching strategies",
+                                "Session storage with Redis",
+                                "Redis with Node.js (ioredis library)",
+                                "Cache invalidation patterns"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "Phase 3: Authentication & Security",
+                    level: "Intermediate",
+                    color: "green",
+                    sections: [
+                        {
+                            title: "Authentication Systems",
+                            items: [
+                                "Password hashing with bcrypt",
+                                "JWT token generation and structure",
+                                "JWT verification and middleware",
+                                "Access tokens and Refresh tokens",
+                                "Complete login/signup flow",
+                                "Protected routes implementation",
+                                "OAuth 2.0 fundamentals",
+                                "Passport.js authentication strategies"
+                            ]
+                        },
+                        {
+                            title: "Security Best Practices",
+                            items: [
+                                "Input validation (Joi, Yup, express-validator)",
+                                "SQL injection prevention",
+                                "XSS (Cross-Site Scripting) protection",
+                                "CSRF token implementation",
+                                "Rate limiting APIs",
+                                "Helmet.js for security headers",
+                                "Environment variables management",
+                                "HTTPS/SSL certificates",
+                                "API key management and rotation"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 3,
+                    title: "Phase 4: Advanced Backend",
+                    level: "Intermediate-Advanced",
+                    color: "orange",
+                    sections: [
+                        {
+                            title: "File Upload & Storage",
+                            items: [
+                                "Multer middleware setup",
+                                "File validation and restrictions",
+                                "Image processing with Sharp",
+                                "AWS S3 bucket integration",
+                                "Cloudinary for media management",
+                                "File size and type validation",
+                                "Multiple file upload handling"
+                            ]
+                        },
+                        {
+                            title: "WebSockets & Real-time",
+                            items: [
+                                "Understanding WebSocket protocol",
+                                "Socket.io server and client setup",
+                                "Rooms and Namespaces",
+                                "Broadcasting and emitting events",
+                                "Building real-time chat application",
+                                "Real-time notifications system",
+                                "Connection and disconnection handling"
+                            ]
+                        },
+                        {
+                            title: "Email Services",
+                            items: [
+                                "Nodemailer configuration",
+                                "HTML email templates",
+                                "SendGrid/AWS SES integration",
+                                "Email verification flow",
+                                "Password reset implementation",
+                                "Transactional emails",
+                                "Email queue with Bull"
+                            ]
+                        },
+                        {
+                            title: "Payment Integration",
+                            items: [
+                                "Stripe payment setup",
+                                "Creating payment intents",
+                                "Webhook implementation",
+                                "Subscription billing",
+                                "Razorpay/PayPal integration",
+                                "Handling failed payments",
+                                "Refund processing"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 4,
+                    title: "Phase 5: Message Queues & Events",
+                    level: "Advanced",
+                    color: "red",
+                    sections: [
+                        {
+                            title: "Apache Kafka",
+                            items: [
+                                "Understanding Kafka architecture",
+                                "Producers and Consumers",
+                                "Topics and Partitions",
+                                "KafkaJS library setup",
+                                "Publishing messages to topics",
+                                "Consumer groups and scaling",
+                                "Error handling and retries",
+                                "Use cases (event streaming, logs)"
+                            ]
+                        },
+                        {
+                            title: "RabbitMQ",
+                            items: [
+                                "Message queue fundamentals",
+                                "Exchanges and Queue bindings",
+                                "Routing keys and patterns",
+                                "Work queues for task distribution",
+                                "Pub/Sub messaging pattern",
+                                "Dead Letter Queue (DLQ)",
+                                "Priority queues"
+                            ]
+                        },
+                        {
+                            title: "Bull Queue (Redis-based)",
+                            items: [
+                                "Job queue setup with Bull",
+                                "Adding and processing jobs",
+                                "Job scheduling (cron-like)",
+                                "Retry mechanisms",
+                                "Job progress tracking",
+                                "Queue events and listeners",
+                                "Background task processing"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 5,
+                    title: "Phase 6: Testing & Documentation",
+                    level: "Intermediate-Advanced",
+                    color: "indigo",
+                    sections: [
+                        {
+                            title: "Testing",
+                            items: [
+                                "Jest testing framework setup",
+                                "Writing unit tests",
+                                "Mocking functions and modules",
+                                "Integration testing with Supertest",
+                                "Test coverage reports",
+                                "Test-Driven Development (TDD)",
+                                "Before/After hooks",
+                                "Testing with test database"
+                            ]
+                        },
+                        {
+                            title: "API Documentation",
+                            items: [
+                                "Swagger/OpenAPI specification",
+                                "JSDoc comments for documentation",
+                                "Postman collection sharing",
+                                "API versioning strategies",
+                                "Request/Response examples",
+                                "Schema definitions",
+                                "Interactive API docs"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 6,
+                    title: "Phase 7: DevOps & Deployment",
+                    level: "Advanced",
+                    color: "teal",
+                    sections: [
+                        {
+                            title: "Docker Containerization",
+                            items: [
+                                "Understanding Docker concepts",
+                                "Writing Dockerfiles",
+                                "Docker Compose for multi-container",
+                                "Multi-stage builds",
+                                "Container management commands",
+                                "Docker networks and volumes",
+                                "Image optimization techniques"
+                            ]
+                        },
+                        {
+                            title: "Cloud Deployment",
+                            items: [
+                                "AWS EC2 instance setup",
+                                "AWS RDS database configuration",
+                                "AWS S3 for static assets",
+                                "Load balancers and auto-scaling",
+                                "Heroku deployment",
+                                "Railway/Render platforms",
+                                "DigitalOcean droplets",
+                                "Domain and DNS configuration"
+                            ]
+                        },
+                        {
+                            title: "CI/CD Pipeline",
+                            items: [
+                                "GitHub Actions workflows",
+                                "Automated testing in pipeline",
+                                "Automated deployment",
+                                "Environment variables management",
+                                "Build and release pipeline",
+                                "GitLab CI/CD basics"
+                            ]
+                        },
+                        {
+                            title: "Process Management",
+                            items: [
+                                "PM2 process manager",
+                                "Process clustering for performance",
+                                "Auto-restart on crashes",
+                                "Log management with PM2",
+                                "Monitoring and alerts",
+                                "Nginx reverse proxy setup",
+                                "SSL certificate (Let's Encrypt)"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 7,
+                    title: "Phase 8: Scaling & Performance",
+                    level: "Advanced",
+                    color: "pink",
+                    sections: [
+                        {
+                            title: "Scaling Strategies",
+                            items: [
+                                "Horizontal vs Vertical scaling",
+                                "Load balancing techniques",
+                                "Database replication (master-slave)",
+                                "Read replicas for scaling reads",
+                                "Database sharding strategies",
+                                "CDN integration",
+                                "Multi-level caching",
+                                "Microservices architecture basics"
+                            ]
+                        },
+                        {
+                            title: "Performance Optimization",
+                            items: [
+                                "Database query optimization",
+                                "Indexing strategies",
+                                "Connection pooling",
+                                "Response compression (gzip, brotli)",
+                                "Lazy loading and pagination",
+                                "Efficient pagination techniques",
+                                "Memory leak prevention",
+                                "Profiling and bottleneck analysis"
+                            ]
+                        },
+                        {
+                            title: "Monitoring & Logging",
+                            items: [
+                                "Winston logger setup",
+                                "Morgan for HTTP request logging",
+                                "Error tracking with Sentry",
+                                "Prometheus metrics collection",
+                                "Grafana dashboards",
+                                "Health check endpoints",
+                                "Alert system configuration"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 8,
+                    title: "Phase 9: Advanced Architecture",
+                    level: "Expert",
+                    color: "violet",
+                    sections: [
+                        {
+                            title: "Microservices",
+                            items: [
+                                "Microservices vs Monolithic architecture",
+                                "Service-to-service communication",
+                                "API Gateway pattern",
+                                "Service discovery mechanisms",
+                                "Circuit breaker pattern",
+                                "Saga pattern for transactions",
+                                "Event-driven architecture"
+                            ]
+                        },
+                        {
+                            title: "GraphQL",
+                            items: [
+                                "GraphQL vs REST comparison",
+                                "Apollo Server setup",
+                                "Schemas and Type definitions",
+                                "Queries and Mutations",
+                                "Subscriptions for real-time",
+                                "DataLoader for batching",
+                                "Authentication in GraphQL"
+                            ]
+                        },
+                        {
+                            title: "Advanced Technologies",
+                            items: [
+                                "gRPC for service communication",
+                                "Kubernetes fundamentals",
+                                "Serverless architecture (AWS Lambda)",
+                                "Elasticsearch for search",
+                                "Message brokers comparison",
+                                "Service mesh concepts",
+                                "Distributed systems patterns"
+                            ]
+                        }
+                    ]
+                }
+            ];
+
+            const getPhaseProgress = (phaseId) => {
+                const phase = roadmapData[phaseId];
+                let total = 0;
+                let completed = 0;
+                
+                phase.sections.forEach((section, sectionIdx) => {
+                    section.items.forEach((item, itemIdx) => {
+                        total++;
+                        if (completedItems[`${phaseId}-${sectionIdx}-${itemIdx}`]) completed++;
+                    });
+                });
+                
+                return total > 0 ? Math.round((completed / total) * 100) : 0;
+            };
+
+            return (
+                <div className="app">
+                    <div className="hero">
+                        <div className="hero-content">
+                            <h1 className="hero-title">Backend Development Roadmap</h1>
+                            <p className="hero-subtitle">Complete Node.js Journey from Beginner to Expert</p>
+                            <div className="hero-tags">
+                                <span className="tag">Node.js</span>
+                                <span className="tag">Redis</span>
+                                <span className="tag">Kafka</span>
+                                <span className="tag">Docker</span>
+                                <span className="tag">Microservices</span>
+                                <span className="tag">Scaling</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="container">
+                        {roadmapData.map((phase) => {
+                            const progress = getPhaseProgress(phase.id);
+                            
+                            return (
+                                <div key={phase.id} className="phase-wrapper">
+                                    <div className={`phase-header phase-${phase.color}`}>
+                                        <div className="phase-header-left">
+                                            <div className={`phase-number phase-number-${phase.color}`}>
+                                                {phase.id + 1}
+                                            </div>
+                                            <div className="phase-info">
+                                                <h2 className="phase-title">{phase.title}</h2>
+                                                <span className={`phase-badge phase-badge-${phase.color}`}>
+                                                    {phase.level}
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div className="progress-wrapper">
+                                            <svg className="progress-circle" width="96" height="96">
+                                                <circle
+                                                    cx="48"
+                                                    cy="48"
+                                                    r="44"
+                                                    stroke="rgba(255,255,255,0.1)"
+                                                    strokeWidth="8"
+                                                    fill="none"
+                                                />
+                                                <circle
+                                                    cx="48"
+                                                    cy="48"
+                                                    r="44"
+                                                    className={`progress-stroke progress-stroke-${phase.color}`}
+                                                    strokeWidth="8"
+                                                    fill="none"
+                                                    strokeDasharray={`${2 * Math.PI * 44}`}
+                                                    strokeDashoffset={`${2 * Math.PI * 44 * (1 - progress / 100)}`}
+                                                    strokeLinecap="round"
+                                                    transform="rotate(-90 48 48)"
+                                                />
+                                            </svg>
+                                            <div className="progress-text">
+                                                <span className="progress-number">{progress}%</span>
+                                            </div>
+                                            <p className="progress-label">Progress</p>
+                                        </div>
+                                    </div>
+
+                                    <div className="sections-grid">
+                                        {phase.sections.map((section, sectionIdx) => (
+                                            <div key={sectionIdx} className="section-card">
+                                                <div className={`section-header section-header-${phase.color}`}>
+                                                    <h3 className="section-title">{section.title}</h3>
+                                                </div>
+                                                
+                                                <div className="items-list">
+                                                    {section.items.map((item, itemIdx) => {
+                                                        const key = `${phase.id}-${sectionIdx}-${itemIdx}`;
+                                                        const isCompleted = completedItems[key];
+                                                        
+                                                        return (
+                                                            <div
+                                                                key={itemIdx}
+                                                                onClick={() => toggleComplete(key)}
+                                                                className="item-row"
+                                                            >
+                                                                <div className={`checkbox ${isCompleted ? 'checkbox-checked' : ''}`}>
+                                                                    {isCompleted && <CheckIcon />}
+                                                                </div>
+                                                                <span className={`item-text ${isCompleted ? 'item-completed' : ''}`}>
+                                                                    {item}
+                                                                </span>
+                                                            </div>
+                                                        );
+                                                    })}
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            );
+                        })}
+
+                        <div className="tips-card">
+                            <h3 className="tips-title">
+                                <span className="tips-icon">💡</span>
+                                <span>Pro Tips for Success</span>
+                            </h3>
+                            <div className="tips-grid">
+                                <div className="tips-column">
+                                    <div className="tip-item">
+                                        <ChevronRight />
+                                        <p>Click checkboxes to track your learning progress</p>
+                                    </div>
+                                    <div className="tip-item">
+                                        <ChevronRight />
+                                        <p>Build real-world projects at each phase for hands-on experience</p>
+                                    </div>
+                                    <div className="tip-item">
+                                        <ChevronRight />
+                                        <p>Master fundamentals before moving to advanced topics</p>
+                                    </div>
+                                </div>
+                                <div className="tips-column">
+                                    <div className="tip-item">
+                                        <ChevronRight />
+                                        <p>Join developer communities for support and networking</p>
+                                    </div>
+                                    <div className="tip-item">
+                                        <ChevronRight />
+                                        <p>Read official documentation - it's your best resource</p>
+                                    </div>
+                                    <div className="tip-item">
+                                        <ChevronRight />
+                                        <p>Practice daily and maintain consistency in learning</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<BackendRoadmap />);
+    </script>
+</body>
+</html>
